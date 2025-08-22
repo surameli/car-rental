@@ -55,7 +55,7 @@ const Dashboard = () => {
                   <div key={index} className='mt-4 flex items-center justify-between' >
                    <div className='flex items-center gap-2'>
                          <div className='hidden md:flex items-center justify-between w-12 h-12 rounded-full bg-yellow-100'>
-                          <img src={assets.listIconColored} alt="" className='h-5 w-5'/>
+                          <img src={assets.listIconColored} alt="" className='h-5 w-5 '/>
                          </div>
                          <div>
                           <p>{booking.car.brand} {booking.car.model}</p>
