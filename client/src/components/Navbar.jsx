@@ -1,12 +1,33 @@
 import React, { useState, useEffect } from 'react'
 import { assets, menuLinks } from '../assets/assets'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useAppContext } from '../context/AppContext'
+import toast from 'react-hot-toast'
 
-const Navbar = ({ setShowLogin }) => {
+const Navbar = () => {
+
+    const {setShowLogin, user, logout, isOwner, axios, setowner} = useAppContext()
+
+
   const location = useLocation()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+
+
+  const changeRole = async ()=>{
+      try {
+        const {data} = await axios.post('/api/owner/change-role')
+         if (data.success) {
+          setowner(true)
+          toast.success(data.message)
+         }else{
+          toast.error(data.message)
+         }
+      } catch (error) {
+        toast.error(data.message)
+      }
+  };
 
   //  Listen to window scroll
   useEffect(() => {
@@ -63,14 +84,14 @@ const Navbar = ({ setShowLogin }) => {
           <img src={assets.search_icon} alt='search' />
         </div>
 
-        <button onClick={() => navigate('/owner')} className='pt-2'>
-          Dashboard
+        <button onClick={() => isOwner ? navigate('/owner'): changeRole()} className='pt-2'>
+          {isOwner ? 'Dashboard' : 'list cars'}
         </button>
         <button
-          onClick={() => setShowLogin(true)}
+          onClick={() => { user ? logout() : setShowLogin(true)}}
           className='px-8 py-2 bg-[#FFD700] hover:bg-yellow-400 text-black rounded-lg'
         >
-          Login
+          {user ? 'logout' : 'Login'}
         </button>
       </nav>
 
